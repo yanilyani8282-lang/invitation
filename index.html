@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Walimatul Khitan - Muhammad Zaki Mubarok</title>
+    
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Animate.css untuk Animasi Elegant -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            --primary: #580000; /* Maroon Mewah */
+            --secondary: #d4af37; /* Emas */
+            --dark: #111111; /* Hitam Elegan */
+            --bg-light: #1a1a1a; /* Background Utama Gelap */
+            --text-light: #f5f5f5;
+            --text-dark: #333333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Kelopak Bunga Kelam / Elegan Berguguran */
+        .petal {
+            position: fixed;
+            top: -10px;
+            z-index: 9999;
+            pointer-events: none;
+            border-radius: 0 70% 40% 70%;
+            background: linear-gradient(to bottom right, #a30000, #580000);
+            opacity: 0.6;
+            transform-style: preserve-3d;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% { top: -5%; transform: translateX(0) rotateX(0deg) rotateY(0deg); }
+            100% { top: 105%; transform: translateX(100px) rotateX(360deg) rotateY(180deg); }
+        }
+
+        /* Cover Depan (Overlay Fullscreen) */
+        #cover {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(0, 0, 0, 0.85), rgba(44, 0, 0, 0.9)), url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            text-align: center;
+            transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+            padding: 20px;
+        }
+
+        #cover.hide {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .title-khitan {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--secondary);
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .main-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.5rem;
+            color: var(--secondary);
+            margin: 15px 0;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        /* Frame Foto Kotak Panjang Elegan (Portrait) */
+        .avatar-frame {
+            width: 200px;
+            height: 280px;
+            border-radius: 15px;
+            border: 4px double var(--secondary);
+            padding: 5px;
+            margin: 20px auto;
+            background: var(--dark);
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+        }
+
+        .avatar-frame img {
+            width: 100%; 
+            height: 100%; 
+            object-fit: contain;
+            background-color: #151515;
+            border-radius: 10px;
+        }
+
+        .parents-info {
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            color: #dddddd;
+        }
+
+        .btn-open {
+            padding: 12px 30px;
+            background: linear-gradient(45deg, var(--primary), #800000);
+            color: white;
+            border: 1px solid var(--secondary);
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(128, 0, 0, 0.4);
+            transition: 0.3s;
+        }
+
+        .btn-open:hover {
+            background: var(--secondary);
+            color: var(--dark);
+            transform: scale(1.05);
+        }
+
+        /* Konten Utama */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #111111;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            min-height: 100vh;
+            position: relative;
+            border-left: 1px solid #333;
+            border-right: 1px solid #333;
+        }
+
+        section {
+            padding: 60px 25px;
+            text-align: center;
+            border-bottom: 1px solid #222;
+        }
+
+        .arabic {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            direction: rtl;
+        }
+
+        h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--secondary);
+            margin-bottom: 20px;
+        }
+
+        p {
+            line-height: 1.8;
+            font-size: 0.95rem;
+            color: #cccccc;
+            margin-bottom: 15px;
+        }
+
+        /* Card / Kotak Detail */
+        .card {
+            background: #1a0000;
+            border: 1px solid #580000;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background: var(--primary);
+            color: white;
+            text-decoration: none;
+            border: 1px solid var(--secondary);
+            border-radius: 20px;
+            margin-top: 15px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+        .btn-link:hover { background: var(--secondary); color: var(--dark); }
+
+        /* Kamar Amplop */
+        .copy-box {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #111;
+            padding: 10px 15px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+
+        .btn-copy {
+            background: none; border: none; color: var(--secondary); cursor: pointer; font-weight: 600;
+        }
+
+        /* Galeri Grid Khusus 3 Foto (Rapi & Tidak Terpotong) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-top: 20px;
+        }
+        .gallery-grid img {
+            width: 100%; 
+            height: 220px; 
+            object-fit: contain;
+            background-color: #151515;
+            border-radius: 8px; 
+            border: 1px solid #444;
+            padding: 4px;
+        }
+        /* Foto ketiga dibuat memanjang penuh di bawah agar formasi ganjil tetap seimbang */
+        .gallery-grid img:last-child {
+            grid-column: span 2;
+        }
+
+        /* RSVP / Form Ucapan */
+        .form-group {
+            text-align: left;
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block; font-size: 0.85rem; margin-bottom: 5px; color: var(--secondary);
+        }
+        .form-control {
+            width: 100%; padding: 12px; background: #222; border: 1px solid #444; border-radius: 8px; color: white; font-family: inherit;
+        }
+        .form-control:focus { outline: none; border-color: var(--secondary); }
+        .btn-submit {
+            width: 100%; padding: 12px; background: var(--primary); color: white; border: 1px solid var(--secondary); border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.3s;
+        }
+        .btn-submit:hover { background: var(--secondary); color: var(--dark); }
+        
+        .wishes-display {
+            max-height: 250px; overflow-y: auto; text-align: left; background: #111; padding: 15px; border-radius: 8px; border: 1px solid #333; margin-top: 20px;
+        }
+        .wish-item { border-bottom: 1px solid #222; padding-bottom: 10px; margin-bottom: 10px; }
+        .wish-name { font-weight: 600; color: var(--secondary); font-size: 0.9rem; }
+        .wish-status { font-size: 0.75rem; background: #333; padding: 2px 6px; border-radius: 4px; margin-left: 5px; }
+
+        /* Musik Kontrol */
+        #music-control {
+            position: fixed;
+            bottom: 20px; right: 20px;
+            background: var(--primary);
+            color: white;
+            width: 45px; height: 45px;
+            border: 1px solid var(--secondary);
+            border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; z-index: 999;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        /* Tamu Turut Mengundang */
+        .guest-list {
+            list-style: none; padding: 0; font-weight: 600; color: #dddddd;
+        }
+        .guest-list li { margin: 8px 0; }
+    </style>
+</head>
+<body>
+
+    <!-- Musik Khitan Pilihan Anda -->
+    <audio id="bg-music" loop>
+        <source src="musikkhitan.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Kontrol Musik -->
+    <div id="music-control" style="display: none;" onclick="toggleMusic()">
+        <i id="music-icon" class="fas fa-music"></i>
+    </div>
+
+    <!-- Halaman Cover Depan -->
+    <div id="cover">
+        <div class="animate__animated animate__fadeInDown">
+            <p class="title-khitan">Undangan Walimatul Khitan</p>
+            
+            <!-- Bingkai Kotak Panjang Elegan -->
+            <div class="avatar-frame">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1Z7f41sSCtfDDP9wEPj_-p1HNnnDr509b" alt="Foto Anak Cover">
+            </div>
+            
+            <h1 class="main-title">Muhammad Zaki Mubarok</h1>
+            <p class="parents-info">
+                Putra Kedua dari<br>
+                <strong>Bapak Jejen, S.Pd. & Ibu Ida Farida, S.Pd.</strong>
+            </p>
+            <p style="letter-spacing: 1px; font-weight: 600; color: var(--secondary); margin-bottom: 25px;">
+                <i class="far fa-calendar-alt"></i> Sabtu, 06 Juni 2026
+            </p>
+            <button class="btn-open" onclick="openInvitation()">
+                <i class="fas fa-envelope-open-text"></i> Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- Konten Utama -->
+    <div class="container">
+        
+        <!-- Halaman 2: Foto & Doa -->
+        <section id="profil" class="animate__animated">
+            <div class="avatar-frame animate__animated animate__zoomIn">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1MGPS9TOrax4sCDLA3ap-wDIpUVg_jk01" alt="Muhammad Zaki Mubarok">
+            </div>
+            <h2>Doa Anak Khitan</h2>
+            <div class="card" style="font-style: italic;">
+                <p>"Ya Allah, muliakanlah anak kami ini, panjangkanlah umurnya, terangilah hatinya, teguhkanlah imannya, perbaikilah amalnya, lapangkanlah rezekinya, dan dekatkanlah ia kepada kebaikan serta jauhkanlah dari keburukan."</p>
+                <p style="color: var(--secondary);">Aamiin Ya Rabbal 'Alamin.</p>
+            </div>
+        </section>
+
+        <!-- Halaman 3: Pembuka & Permohonan Rahmat -->
+        <section id="undangan">
+            <div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+            <p>Assalamu'alaikum Warahmatullahi Wabarakatuh</p>
+            
+            <p>Maha suci Allah SWT yang telah melimpahkan rahmat dan karunia-Nya. Kami memohon rahmat dan ridho Allah SWT untuk mengundang Bapak/Ibu/Saudara/i dalam acara walimatul khitan putra kami:</p>
+            
+            <h3 style="font-size: 1.8rem; margin: 15px 0; color: var(--secondary);">Muhammad Zaki Mubarok</h3>
+            
+            <p>Kehadiran serta doa restu dari Bapak/Ibu/Saudara/i sekalian merupakan suatu kehormatan dan kebahagiaan yang tak terhingga bagi kami.</p>
+            
+            <p>Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+        </section>
+
+        <!-- Halaman 4: Detail Acara & Maps -->
+        <section id="acara">
+            <h2><i class="far fa-clock"></i> Waktu & Tempat Acara</h2>
+            
+            <div class="card">
+                <h3 style="color: var(--secondary);">Sabtu</h3>
+                <p style="font-size: 1.2rem; font-weight: 600; margin-bottom: 5px;">06 Juni 2026</p>
+                <p style="color: #888; font-size: 0.9rem; margin-bottom: 15px;">20 Dzulhijjah 1447 H</p>
+                <hr style="border: 0; border-top: 1px solid #580000; margin: 15px 0;">
+                <p><strong>Pukul:</strong> 09.00 WIB - Selesai</p>
+            </div>
+
+            <div class="card">
+                <h3 style="color: var(--secondary);"><i class="fas fa-map-marker-alt"></i> Lokasi Acara</h3>
+                <p>Kp. Ciketa, RT 02 / RW 07,<br>Ds. Cijambu, Kec. Cipongkor,<br>Kab. Bandung Barat.</p>
+                
+                <a href="https://maps.app.goo.gl/q9R4FhnVLpbGrGHCA?g_st=ac" target="_blank" class="btn-link">
+                    <i class="fas fa-navigation"></i> Buka Google Maps
+                </a>
+            </div>
+        </section>
+
+        <!-- Halaman 5: RSVP & Ucapan Doa Tamu -->
+        <section id="rsvp">
+            <h2><i class="fas fa-paper-plane"></i> RSVP & Ucapan Doa</h2>
+            <p>Mohon konfirmasi kehadiran Anda dan berikan ucapan serta doa terbaik untuk ananda Zaki.</p>
+            
+            <div class="card">
+                <form id="rsvpForm" onsubmit="submitWish(event)">
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="guestName" class="form-control" placeholder="Masukkan nama Anda" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Konfirmasi Kehadiran</label>
+                        <select id="attendance" class="form-control" required>
+                            <option value="Hadir">Hadir</option>
+                            <option value="Tidak Hadir">Tidak Hadir</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ucapan & Doa Restu</label>
+                        <textarea id="guestWish" class="form-control" rows="4" placeholder="Tulis doa terbaik Anda untuk ananda..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Kirim Ucapan</button>
+                </form>
+
+                <div class="wishes-display" id="wishesDisplay">
+                    <div class="wish-item">
+                        <span class="wish-name">Keluarga Besar</span> <span class="wish-status">Hadir</span>
+                        <p style="font-size: 0.85rem; margin-top: 5px; color: #aaa;">Selamat atas khitannya ananda Zaki, semoga tumbuh menjadi anak yang sholeh dan membanggakan orang tua.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Halaman 6: Amplop Digital -->
+        <section id="hadiah">
+            <h2><i class="fas fa-gift"></i> Amplop Digital</h2>
+            <p>Tanpa mengurangi rasa hormat, bagi Anda yang ingin memberikan tanda kasih untuk ananda Muhammad Zaki Mubarok, dapat melalui rekening di bawah ini:</p>
+            
+            <div class="card">
+                <p style="text-align: left; font-weight: 600; color: var(--secondary);"><i class="fas fa-university"></i> Bank Mandiri</p>
+                
+                <!-- Rekening Bapak Jejen -->
+                <div class="copy-box">
+                    <span id="norek1">1320030123773</span>
+                    <button class="btn-copy" onclick="copyText('norek1')"><i class="far fa-copy"></i> Salin</button>
+                </div>
+                <p style="text-align: left; font-size: 0.85rem; color: #bbb; margin-bottom: 20px;">a.n. Jejen</p>
+
+                <!-- Rekening Ibu Ida Farida -->
+                <div class="copy-box">
+                    <span id="norek2">1320030272224</span>
+                    <button class="btn-copy" onclick="copyText('norek2')"><i class="far fa-copy"></i> Salin</button>
+                </div>
+                <p style="text-align: left; font-size: 0.85rem; color: #bbb;">a.n. Ida Farida</p>
+            </div>
+        </section>
+
+        <!-- Halaman 7: Galeri Foto -->
+        <section id="galeri">
+            <h2><i class="far fa-images"></i> Galeri Foto</h2>
+            <p>Dokumentasi kebahagiaan pertumbuhan dan senyum manis ananda tercinta.</p>
+            <div class="gallery-grid">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1MGPS9TOrax4sCDLA3ap-wDIpUVg_jk01" alt="Foto Galeri Zaki 1">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1Z7f41sSCtfDDP9wEPj_-p1HNnnDr509b" alt="Foto Galeri Zaki 2">
+                <img src="https://lh3.googleusercontent.com/u/0/d/1UF2qoxt-OA-sBGyDS1psnMnUhHMM2a9S" alt="Foto Galeri Zaki 3">
+            </div>
+        </section>
+
+        <!-- Halaman Terakhir: Penutup & Turut Mengundang -->
+        <section id="penutup">
+            <p style="font-size: 1.1rem; font-weight: 600; color: var(--secondary);">Jazakumullah Khairan Katsiran</p>
+            <p>Terima kasih atas segala ucapan, doa restu, serta kehadiran Anda sekalian.</p>
+            
+            <hr style="border: 0; border-top: 1px double var(--secondary); margin: 30px auto; width: 60%;">
+
+            <h3 style="font-size: 1rem; text-transform: uppercase; letter-spacing: 1px;">Turut Mengundang:</h3>
+            <ul class="guest-list">
+                <li>Bapak Muhsin</li>
+                <li>Bapak Mamat Rahmat</li>
+                <li>Ustadz Ade Nurdin</li>
+            </ul>
+
+            <p style="margin-top: 50px; font-size: 0.8rem; color: #555;">&copy; 2026 - Walimatul Khitan Muhammad Zaki Mubarok</p>
+        </section>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        function openInvitation() {
+            document.getElementById('cover').classList.add('hide');
+            document.getElementById('music-control').style.display = 'flex';
+            
+            var music = document.getElementById('bg-music');
+            music.play().catch(function(error) {
+                console.log("Autoplay diblokir browser, diputar via interaksi.");
+            });
+
+            document.getElementById('profil').classList.add('animate__fadeInUp');
+        }
+
+        function toggleMusic() {
+            var music = document.getElementById('bg-music');
+            var icon = document.getElementById('music-icon');
+            if (music.paused) {
+                music.play();
+                icon.className = "fas fa-music";
+            } else {
+                music.pause();
+                icon.className = "fas fa-pause";
+            }
+        }
+
+        function copyText(elementId) {
+            var text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text).then(function() {
+                alert("Nomor rekening berhasil disalin!");
+            }, function(err) {
+                alert("Gagal menyalin teks.");
+            });
+        }
+
+        function submitWish(event) {
+            event.preventDefault();
+            const name = document.getElementById('guestName').value;
+            const status = document.getElementById('attendance').value;
+            const wish = document.getElementById('guestWish').value;
+
+            const wishContainer = document.getElementById('wishesDisplay');
+            
+            const newWish = document.createElement('div');
+            newWish.classList.add('wish-item');
+            newWish.innerHTML = `
+                <span class="wish-name">${name}</span> <span class="wish-status">${status}</span>
+                <p style="font-size: 0.85rem; margin-top: 5px; color: #aaa;">${wish}</p>
+            `;
+
+            wishContainer.prepend(newWish);
+
+            document.getElementById('rsvpForm').reset();
+            alert("Terima kasih! Ucapan dan konfirmasi Anda telah terkirim.");
+        }
+
+        // Efek Kelopak Bunga Gugur
+        function createPetal() {
+            const petal = document.createElement('div');
+            petal.classList.add('petal');
+            const size = Math.random() * 15 + 10 + 'px';
+            petal.style.width = size;
+            petal.style.height = size;
+            petal.style.left = Math.random() * window.innerWidth + 'px';
+            petal.style.animationDuration = Math.random() * 5 + 6 + 's';
+            
+            document.body.appendChild(petal);
+
+            setTimeout(() => {
+                petal.remove();
+            }, 11000);
+        }
+
+        setInterval(createPetal, 400);
+    </script>
+</body>
+</html>
